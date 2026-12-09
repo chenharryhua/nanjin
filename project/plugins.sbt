@@ -5,7 +5,7 @@ addDependencyTreePlugin
 addSbtPlugin("com.github.sbt" % "sbt-header" % "5.11.0")
 addSbtPlugin("com.github.sbt" % "sbt-git"    % "3.0.0")
 
-addSbtPlugin("org.scoverage"    % "sbt-scoverage" % "2.4.4")
+addSbtPlugin("org.scoverage"    % "sbt-scoverage" % "2.4.5")
 addSbtPlugin("org.typelevel"    % "sbt-tpolecat"  % "0.5.7")
 addSbtPlugin("com.timushev.sbt" % "sbt-updates"   % "0.7.1")
 addSbtPlugin("com.orrsella"     % "sbt-stats"     % "1.0.7")
