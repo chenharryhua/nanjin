@@ -404,7 +404,7 @@ lazy val kafka = (project in file("kafka"))
       "com.google.guava"  % "guava"             % guavaV, // Snyk by kafka-avro-serializer
       "at.yawk.lz4"       % "lz4-java"          % lz4V, // Snyk by kafka-schema-registry-client
       "org.xerial.snappy" % "snappy-java"       % snappyV, // Snyk by kafka-schema-registry-client
-      "io.opentelemetry"  % "opentelemetry-api" % "1.68.0", // Snyk by kafka-client
+      "io.opentelemetry"  % "opentelemetry-api" % "1.69.0", // Snyk by kafka-client
       "com.github.luben"  % "zstd-jni"          % "1.6.0-1" // Snyk by kafka-schema-registry-client
     ) ++ testLib)
   .settings(dependencyOverrides ++= jackson_override)
