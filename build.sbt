@@ -34,9 +34,10 @@ val jettyV = "12.1.16"
 val http4sV = "0.23.39"
 val log4catsV = "2.8.0"
 val logbackV = "1.6.8"
-val lz4V = "1.15.0"
+val lz4V = "1.16.0"
 val metricsV = "4.2.40"
 val monocleV = "3.3.0"
+val nettyV = "4.2.22.Final"
 val otel4sV = "1.2.0"
 val parquetV = "1.18.2"
 val postgresV = "42.7.15"
@@ -181,7 +182,9 @@ lazy val aws = (project in file("aws"))
     libraryDependencies ++= List(
       "org.typelevel" %% "log4cats-slf4j"   % log4catsV,
       "org.http4s" %% "http4s-ember-client" % http4sV,
-      "org.http4s" %% "http4s-circe"        % http4sV
+      "org.http4s" %% "http4s-circe"        % http4sV,
+      "io.netty"                            % "netty-codec-http"  % nettyV, // Snyk by netty-nio-client
+      "io.netty"                            % "netty-codec-http2" % nettyV // Snyk by netty-nio-client
     ) ++ awsLib ++ testLib
   )
 
@@ -401,11 +404,13 @@ lazy val kafka = (project in file("kafka"))
       "io.circe" %% "circe-generic" % circeV            % Test,
       ("org.apache.kafka" % "kafka-clients" % kafkaV % Test).classifier("test"), // MockAdminClient
       // snyk
-      "com.google.guava"  % "guava"             % guavaV, // Snyk by kafka-avro-serializer
-      "at.yawk.lz4"       % "lz4-java"          % lz4V, // Snyk by kafka-schema-registry-client
-      "org.xerial.snappy" % "snappy-java"       % snappyV, // Snyk by kafka-schema-registry-client
-      "io.opentelemetry"  % "opentelemetry-api" % "1.69.0", // Snyk by kafka-client
-      "com.github.luben"  % "zstd-jni"          % "1.6.0-1" // Snyk by kafka-schema-registry-client
+      "com.google.guava"     % "guava"             % guavaV, // Snyk by kafka-avro-serializer
+      "at.yawk.lz4"          % "lz4-java"          % lz4V, // Snyk by kafka-schema-registry-client
+      "org.xerial.snappy"    % "snappy-java"       % snappyV, // Snyk by kafka-schema-registry-client
+      "io.github.classgraph" % "classgraph"        % "4.8.201", // Snyk by kafka-json-schema-serializer
+      "org.json"             % "json"              % "20260814", // Snyk by kafka-json-schema-serializer
+      "io.opentelemetry"     % "opentelemetry-api" % "1.69.0", // Snyk by kafka-client
+      "com.github.luben"     % "zstd-jni"          % "1.6.0-2" // Snyk by kafka-schema-registry-client
     ) ++ testLib)
   .settings(dependencyOverrides ++= jackson_override)
   .settings(Compile / PB.targets := List(scalapb.gen() -> (Compile / sourceManaged).value / "scalapb"))
@@ -447,7 +452,7 @@ lazy val pipes = (project in file("pipes"))
       // snyk
       "com.google.guava"     % "guava"                  % guavaV, // Snyk by hadoop-client
       "io.airlift"           % "aircompressor"          % "2.0.3", // Snyk by parquet-hadoop
-      "io.netty"             % "netty-all"              % "4.2.22.Final", // Snyk by hadoop-client
+      "io.netty"             % "netty-all"              % nettyV, // Snyk by hadoop-client
       "org.apache.kerby"     % "kerby-asn1"             % "2.1.2", // Snyk by hadoop-client
       "org.apache.commons"   % "commons-configuration2" % "2.15.1", // Snyk by hadoop-client
       "org.eclipse.jetty"    % "jetty-server"           % jettyV, // Snyk by hadoop-client
