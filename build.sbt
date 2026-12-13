@@ -183,6 +183,7 @@ lazy val aws = (project in file("aws"))
       "org.typelevel" %% "log4cats-slf4j"   % log4catsV,
       "org.http4s" %% "http4s-ember-client" % http4sV,
       "org.http4s" %% "http4s-circe"        % http4sV,
+      "io.netty"                            % "netty-codec"       % nettyV, // Snyk by netty-nio-client
       "io.netty"                            % "netty-codec-http"  % nettyV, // Snyk by netty-nio-client
       "io.netty"                            % "netty-codec-http2" % nettyV // Snyk by netty-nio-client
     ) ++ awsLib ++ testLib
@@ -461,6 +462,7 @@ lazy val pipes = (project in file("pipes"))
       "org.eclipse.jetty"    % "jetty-client"           % jettyV, // Snyk by hadoop-client
       "org.bouncycastle"     % "bcprov-jdk18on"         % "1.87", // Snyk by hadoop-client
       "org.apache.zookeeper" % "zookeeper"              % "3.9.7", // Snyk by hadoop-client
+      "jakarta.validation"   % "jakarta.validation-api" % "4.0.0-M1", // Snyk by hadoop-client
       "org.xerial.snappy"    % "snappy-java"            % snappyV // Snyk by hadoop-client
     ) ++ testLib
   )
