@@ -16,6 +16,6 @@ addSbtPlugin("org.scalameta" % "sbt-scalafmt" % "2.6.2")
 
 addSbtPlugin("org.scala-js" % "sbt-scalajs" % "1.23.0")
 
-addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.0.8")
+addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.1.0")
 
-libraryDependencies += "com.thesamet.scalapb" %% "compilerplugin" % "0.11.21"
+libraryDependencies += "com.thesamet.scalapb" %% "compilerplugin" % "1.0.0"

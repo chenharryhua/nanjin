@@ -42,7 +42,7 @@ val otel4sV = "1.2.0"
 val parquetV = "1.18.2"
 val postgresV = "42.7.15"
 val redshiftV = "2.3.0"
-val scalapbV = "0.11.21"
+val scalapbV = "1.0.0"
 val skunkV = "1.0.0"
 val sqlServerV = "14.1.1.jre11-preview"
 val slf4jV = "2.0.20"
@@ -461,7 +461,7 @@ lazy val pipes = (project in file("pipes"))
       "org.eclipse.jetty"    % "jetty-security"         % jettyV, // Snyk by hadoop-client
       "org.eclipse.jetty"    % "jetty-client"           % jettyV, // Snyk by hadoop-client
       "org.bouncycastle"     % "bcprov-jdk18on"         % "1.87", // Snyk by hadoop-client
-      "org.apache.zookeeper" % "zookeeper"              % "3.9.7", // Snyk by hadoop-client
+      "org.apache.zookeeper" % "zookeeper"              % "3.10.0", // Snyk by hadoop-client
       "jakarta.validation"   % "jakarta.validation-api" % "4.0.0-M1", // Snyk by hadoop-client
       "org.xerial.snappy"    % "snappy-java"            % snappyV // Snyk by hadoop-client
     ) ++ testLib
