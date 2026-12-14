@@ -444,7 +444,7 @@ lazy val pipes = (project in file("pipes"))
       "org.apache.hadoop"  % "hadoop-client" % hadoopV,
       "org.apache.parquet" % "parquet-avro"  % parquetV,
       "org.apache.avro"    % "avro"          % avroV,
-      "org.tukaani"        % "xz"            % "1.12",
+      "org.tukaani"        % "xz"            % "1.13",
       "at.yawk.lz4"        % "lz4-java"      % lz4V, // drop-in replacement of org.lz4:lz4-java
       // test
       "io.circe" %% "circe-generic"          % circeV  % Test,
