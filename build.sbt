@@ -463,6 +463,7 @@ lazy val pipes = (project in file("pipes"))
       "org.bouncycastle"     % "bcprov-jdk18on"         % "1.87", // Snyk by hadoop-client
       "org.apache.zookeeper" % "zookeeper"              % "3.10.0", // Snyk by hadoop-client
       "jakarta.validation"   % "jakarta.validation-api" % "4.0.0-M1", // Snyk by hadoop-client
+      "dnsjava"              % "dnsjava"                % "3.7.1", // Snyk by hadoop-client
       "org.xerial.snappy"    % "snappy-java"            % snappyV // Snyk by hadoop-client
     ) ++ testLib
   )
