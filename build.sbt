@@ -13,7 +13,7 @@ Global / parallelExecution := false
 // ==========================
 val avroV = "1.12.2"
 val avro4sV = "5.0.15"
-val awsV = "2.60.3"
+val awsV = "2.61.0"
 val catsCoreV = "2.13.0"
 val chimneyV = "2.1.2"
 val circeV = "0.14.17"
