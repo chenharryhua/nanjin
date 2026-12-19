@@ -410,7 +410,7 @@ lazy val kafka = (project in file("kafka"))
       "org.xerial.snappy"    % "snappy-java"       % snappyV, // Snyk by kafka-schema-registry-client
       "io.github.classgraph" % "classgraph"        % "4.8.201", // Snyk by kafka-json-schema-serializer
       "org.json"             % "json"              % "20261213", // Snyk by kafka-json-schema-serializer
-      "io.opentelemetry"     % "opentelemetry-api" % "1.69.0", // Snyk by kafka-client
+      "io.opentelemetry"     % "opentelemetry-api" % "1.69.1", // Snyk by kafka-client
       "com.github.luben"     % "zstd-jni"          % "1.6.0-2" // Snyk by kafka-schema-registry-client
     ) ++ testLib)
   .settings(dependencyOverrides ++= jackson_override)
