@@ -220,7 +220,7 @@ lazy val frontend = project.in(file("frontend"))
       "org.scala-js" %%% "scalajs-dom" % "2.8.1",
       "com.raquo" %%% "laminar"        % "17.2.1",
       // test
-      "org.scalameta" %%% "munit" % "1.3.6" % Test
+      "org.scalameta" %%% "munit" % "1.3.7" % Test
     )
   )
 
