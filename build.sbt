@@ -13,7 +13,7 @@ Global / parallelExecution := false
 // ==========================
 val avroV = "1.12.2"
 val avro4sV = "5.0.15"
-val awsV = "2.61.1"
+val awsV = "2.61.4"
 val catsCoreV = "2.13.0"
 val chimneyV = "2.1.2"
 val circeV = "0.14.17"
@@ -33,7 +33,7 @@ val jacksonScalaV = "2.23.1"
 val jettyV = "12.1.16"
 val http4sV = "0.23.39"
 val log4catsV = "2.8.0"
-val logbackV = "1.6.8"
+val logbackV = "1.6.10"
 val lz4V = "1.16.0"
 val metricsV = "4.2.40"
 val monocleV = "3.3.0"
@@ -41,7 +41,7 @@ val nettyV = "4.2.22.Final"
 val otel4sV = "1.3.0"
 val parquetV = "1.18.2"
 val postgresV = "42.7.15"
-val redshiftV = "2.3.0"
+val redshiftV = "2.3.1"
 val scalapbV = "1.0.0"
 val skunkV = "1.0.0"
 val sqlServerV = "14.1.1.jre11-preview"
@@ -220,7 +220,7 @@ lazy val frontend = project.in(file("frontend"))
       "org.scala-js" %%% "scalajs-dom" % "2.8.1",
       "com.raquo" %%% "laminar"        % "17.2.1",
       // test
-      "org.scalameta" %%% "munit" % "1.3.6" % Test
+      "org.scalameta" %%% "munit" % "1.3.7" % Test
     )
   )
 
@@ -410,7 +410,7 @@ lazy val kafka = (project in file("kafka"))
       "org.xerial.snappy"    % "snappy-java"       % snappyV, // Snyk by kafka-schema-registry-client
       "io.github.classgraph" % "classgraph"        % "4.8.201", // Snyk by kafka-json-schema-serializer
       "org.json"             % "json"              % "20261213", // Snyk by kafka-json-schema-serializer
-      "io.opentelemetry"     % "opentelemetry-api" % "1.69.0", // Snyk by kafka-client
+      "io.opentelemetry"     % "opentelemetry-api" % "1.69.1", // Snyk by kafka-client
       "com.github.luben"     % "zstd-jni"          % "1.6.0-2" // Snyk by kafka-schema-registry-client
     ) ++ testLib)
   .settings(dependencyOverrides ++= jackson_override)
