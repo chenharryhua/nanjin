@@ -13,9 +13,9 @@ Global / parallelExecution := false
 // ==========================
 val avroV = "1.12.2"
 val avro4sV = "5.0.15"
-val awsV = "2.61.4"
+val awsV = "2.61.5"
 val catsCoreV = "2.13.0"
-val chimneyV = "2.1.2"
+val chimneyV = "2.1.3"
 val circeV = "0.14.17"
 val circeOpticsV = "0.15.1"
 val confluentV = "8.4.1"
@@ -411,7 +411,7 @@ lazy val kafka = (project in file("kafka"))
       "io.github.classgraph" % "classgraph"        % "4.8.201", // Snyk by kafka-json-schema-serializer
       "org.json"             % "json"              % "20261213", // Snyk by kafka-json-schema-serializer
       "io.opentelemetry"     % "opentelemetry-api" % "1.69.1", // Snyk by kafka-client
-      "com.github.luben"     % "zstd-jni"          % "1.6.0-2" // Snyk by kafka-schema-registry-client
+      "com.github.luben"     % "zstd-jni"          % "1.6.0-3" // Snyk by kafka-schema-registry-client
     ) ++ testLib)
   .settings(dependencyOverrides ++= jackson_override)
   .settings(Compile / PB.targets := List(scalapb.gen() -> (Compile / sourceManaged).value / "scalapb"))
