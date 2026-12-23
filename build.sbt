@@ -46,7 +46,7 @@ val scalapbV = "1.0.0"
 val skunkV = "1.0.0"
 val sqlServerV = "14.1.1.jre11-preview"
 val slf4jV = "2.0.20"
-val snappyV = "1.1.10.12"
+val snappyV = "1.1.10.13"
 val testcontainersV = "1.21.4"
 
 lazy val commonSettings = List(
