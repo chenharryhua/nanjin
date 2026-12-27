@@ -116,7 +116,7 @@ class ServiceTest extends CatsEffectSuite {
       .flatMap { box =>
         guard
           .service("threshold")
-          .updateConfig(_.withRestartPolicy(2.seconds, _ => policy))
+          .updateConfig(_.withRestartPolicy(1500.millis, _ => policy))
           .eventStream { _ =>
             box.getAndUpdate(_ + 1.second).flatMap(IO.sleep) <*
               IO.raiseError[Int](new Exception("oops"))
@@ -140,9 +140,9 @@ class ServiceTest extends CatsEffectSuite {
         assert(b.commence == a.conclude)
         assert(c.commence == b.conclude)
 
-        assert(a.snooze == 1.second.toJava)
-        assert(b.snooze == 2.second.toJava)
-        assert(c.snooze == 1.second.toJava)
+        assertEquals(a.snooze, 1.second.toJava)
+        assertEquals(b.snooze, 2.second.toJava)
+        assertEquals(c.snooze, 1.second.toJava)
       }
   }
 

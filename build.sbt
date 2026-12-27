@@ -13,14 +13,14 @@ Global / parallelExecution := false
 // ==========================
 val avroV = "1.12.2"
 val avro4sV = "5.0.15"
-val awsV = "2.61.4"
+val awsV = "2.61.7"
 val catsCoreV = "2.13.0"
-val chimneyV = "2.1.2"
+val chimneyV = "2.1.3"
 val circeV = "0.14.17"
 val circeOpticsV = "0.15.1"
 val confluentV = "8.4.1"
 val kafkaV = "8.4.1-ce"
-val cron4sV = "0.8.2"
+val cron4sV = "0.8.3"
 val docV = "0.1.5"
 val doobieV = "1.0.0-RC14"
 val drosteV = "0.10.0"
@@ -34,7 +34,7 @@ val jettyV = "12.1.16"
 val http4sV = "0.23.39"
 val log4catsV = "2.8.0"
 val logbackV = "1.6.10"
-val lz4V = "1.16.0"
+val lz4V = "1.17.0"
 val metricsV = "4.2.40"
 val monocleV = "3.3.0"
 val nettyV = "4.2.22.Final"
@@ -46,7 +46,7 @@ val scalapbV = "1.0.0"
 val skunkV = "1.0.0"
 val sqlServerV = "14.1.1.jre11-preview"
 val slf4jV = "2.0.20"
-val snappyV = "1.1.10.12"
+val snappyV = "1.1.10.13"
 val testcontainersV = "1.21.4"
 
 lazy val commonSettings = List(
@@ -408,10 +408,10 @@ lazy val kafka = (project in file("kafka"))
       "com.google.guava"     % "guava"             % guavaV, // Snyk by kafka-avro-serializer
       "at.yawk.lz4"          % "lz4-java"          % lz4V, // Snyk by kafka-schema-registry-client
       "org.xerial.snappy"    % "snappy-java"       % snappyV, // Snyk by kafka-schema-registry-client
-      "io.github.classgraph" % "classgraph"        % "4.8.201", // Snyk by kafka-json-schema-serializer
+      "io.github.classgraph" % "classgraph"        % "4.8.202", // Snyk by kafka-json-schema-serializer
       "org.json"             % "json"              % "20261213", // Snyk by kafka-json-schema-serializer
       "io.opentelemetry"     % "opentelemetry-api" % "1.69.1", // Snyk by kafka-client
-      "com.github.luben"     % "zstd-jni"          % "1.6.0-2" // Snyk by kafka-schema-registry-client
+      "com.github.luben"     % "zstd-jni"          % "1.6.0-3" // Snyk by kafka-schema-registry-client
     ) ++ testLib)
   .settings(dependencyOverrides ++= jackson_override)
   .settings(Compile / PB.targets := List(scalapb.gen() -> (Compile / sourceManaged).value / "scalapb"))
