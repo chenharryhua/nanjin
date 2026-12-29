@@ -13,7 +13,7 @@ Global / parallelExecution := false
 // ==========================
 val avroV = "1.12.2"
 val avro4sV = "5.0.15"
-val awsV = "2.61.7"
+val awsV = "2.61.8"
 val catsCoreV = "2.13.0"
 val chimneyV = "2.1.3"
 val circeV = "0.14.17"
@@ -34,7 +34,7 @@ val jettyV = "12.1.16"
 val http4sV = "0.23.39"
 val log4catsV = "2.8.0"
 val logbackV = "1.6.10"
-val lz4V = "1.17.0"
+val lz4V = "1.17.1"
 val metricsV = "4.2.40"
 val monocleV = "3.3.0"
 val nettyV = "4.2.22.Final"
@@ -48,6 +48,7 @@ val sqlServerV = "14.1.1.jre11-preview"
 val slf4jV = "2.0.20"
 val snappyV = "1.1.10.13"
 val testcontainersV = "1.21.4"
+val zstdV = "1.6.0-3"
 
 lazy val commonSettings = List(
   organization       := "com.github.chenharryhua",
@@ -101,7 +102,7 @@ val jackson_override = List(
 
 val testLib = List(
   "org.typelevel" %% "cats-effect-testing-scalatest" % "1.8.0",
-  "org.typelevel" %% "cats-effect-testkit"           % "3.7.1",
+  "org.typelevel" %% "cats-effect-testkit"           % "3.7.2",
   "org.typelevel" %% "cats-testkit-scalatest"        % "2.1.5",
   "org.typelevel" %% "discipline-scalatest"          % "2.3.0",
   "org.typelevel" %% "discipline-munit"              % "2.0.0",
@@ -411,7 +412,7 @@ lazy val kafka = (project in file("kafka"))
       "io.github.classgraph" % "classgraph"        % "4.8.202", // Snyk by kafka-json-schema-serializer
       "org.json"             % "json"              % "20261213", // Snyk by kafka-json-schema-serializer
       "io.opentelemetry"     % "opentelemetry-api" % "1.69.1", // Snyk by kafka-client
-      "com.github.luben"     % "zstd-jni"          % "1.6.0-3" // Snyk by kafka-schema-registry-client
+      "com.github.luben"     % "zstd-jni"          % zstdV // Snyk by kafka-schema-registry-client
     ) ++ testLib)
   .settings(dependencyOverrides ++= jackson_override)
   .settings(Compile / PB.targets := List(scalapb.gen() -> (Compile / sourceManaged).value / "scalapb"))
@@ -464,7 +465,8 @@ lazy val pipes = (project in file("pipes"))
       "org.apache.zookeeper" % "zookeeper"              % "3.10.0", // Snyk by hadoop-client
       "jakarta.validation"   % "jakarta.validation-api" % "4.0.0-M1", // Snyk by hadoop-client
       "dnsjava"              % "dnsjava"                % "3.7.1", // Snyk by hadoop-client
-      "org.xerial.snappy"    % "snappy-java"            % snappyV // Snyk by hadoop-client
+      "org.xerial.snappy"    % "snappy-java"            % snappyV, // Snyk by hadoop-client
+      "com.github.luben"     % "zstd-jni"               % zstdV // Snyk by parquet-avro
     ) ++ testLib
   )
   .settings(dependencyOverrides ++= jackson_override)
