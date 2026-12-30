@@ -28,6 +28,7 @@ val fs2KafkaV = "4.3.0"
 val fs2V = "3.16.0"
 val guavaV = "33.8.0-jre"
 val hadoopV = "3.5.0"
+val httpclient5V = "5.7"
 val jacksonV = "2.23.1"
 val jacksonScalaV = "2.23.1"
 val jettyV = "12.1.16"
@@ -184,6 +185,7 @@ lazy val aws = (project in file("aws"))
       "org.typelevel" %% "log4cats-slf4j"   % log4catsV,
       "org.http4s" %% "http4s-ember-client" % http4sV,
       "org.http4s" %% "http4s-circe"        % http4sV,
+      "org.apache.httpcomponents.client5"   % "httpclient5"       % httpclient5V, // Snyk by apache5-client
       "io.netty"                            % "netty-codec"       % nettyV, // Snyk by netty-nio-client
       "io.netty"                            % "netty-codec-http"  % nettyV, // Snyk by netty-nio-client
       "io.netty"                            % "netty-codec-http2" % nettyV // Snyk by netty-nio-client
@@ -384,36 +386,36 @@ lazy val kafka = (project in file("kafka"))
   .dependsOn(datetime)
   .settings(commonSettings *)
   .settings(name := "nj-kafka")
-  .settings(
-    libraryDependencies ++= List(
-      ("org.typelevel" %% "fs2-kafka"             % fs2KafkaV).exclude("org.apache.kafka", "kafka-clients"),
-      "io.circe" %% "circe-jawn"                  % circeV,
-      "io.circe" %% "circe-optics"                % circeOpticsV,
-      "com.sksamuel.avro4s" %% "avro4s-core"      % avro4sV,
-      "com.thesamet.scalapb" %% "scalapb-runtime" % scalapbV,
-      "com.fasterxml.jackson.module" %% "jackson-module-scala" % jacksonScalaV,
-      // java
-      "org.apache.avro"  % "avro"                         % avroV,
-      "io.confluent"     % "kafka-protobuf-serializer"    % confluentV,
-      "io.confluent"     % "kafka-json-schema-serializer" % confluentV,
-      "io.confluent"     % "kafka-avro-serializer"        % confluentV,
-      "io.confluent"     % "kafka-schema-registry-client" % confluentV,
-      "io.confluent"     % "kafka-schema-serializer"      % confluentV,
-      "org.apache.kafka" % "kafka-clients"                % kafkaV,
-      "org.apache.kafka" % "kafka-streams"                % kafkaV,
-      // test
-      "ch.qos.logback"              % "logback-classic" % logbackV % Test,
-      "io.circe" %% "circe-generic" % circeV            % Test,
-      ("org.apache.kafka" % "kafka-clients" % kafkaV % Test).classifier("test"), // MockAdminClient
-      // snyk
-      "com.google.guava"     % "guava"             % guavaV, // Snyk by kafka-avro-serializer
-      "at.yawk.lz4"          % "lz4-java"          % lz4V, // Snyk by kafka-schema-registry-client
-      "org.xerial.snappy"    % "snappy-java"       % snappyV, // Snyk by kafka-schema-registry-client
-      "io.github.classgraph" % "classgraph"        % "4.8.202", // Snyk by kafka-json-schema-serializer
-      "org.json"             % "json"              % "20261213", // Snyk by kafka-json-schema-serializer
-      "io.opentelemetry"     % "opentelemetry-api" % "1.69.1", // Snyk by kafka-client
-      "com.github.luben"     % "zstd-jni"          % zstdV // Snyk by kafka-schema-registry-client
-    ) ++ testLib)
+  .settings(libraryDependencies ++= List(
+    ("org.typelevel" %% "fs2-kafka"             % fs2KafkaV).exclude("org.apache.kafka", "kafka-clients"),
+    "io.circe" %% "circe-jawn"                  % circeV,
+    "io.circe" %% "circe-optics"                % circeOpticsV,
+    "com.sksamuel.avro4s" %% "avro4s-core"      % avro4sV,
+    "com.thesamet.scalapb" %% "scalapb-runtime" % scalapbV,
+    "com.fasterxml.jackson.module" %% "jackson-module-scala" % jacksonScalaV,
+    // java
+    "org.apache.avro"  % "avro"                         % avroV,
+    "io.confluent"     % "kafka-protobuf-serializer"    % confluentV,
+    "io.confluent"     % "kafka-json-schema-serializer" % confluentV,
+    "io.confluent"     % "kafka-avro-serializer"        % confluentV,
+    "io.confluent"     % "kafka-schema-registry-client" % confluentV,
+    "io.confluent"     % "kafka-schema-serializer"      % confluentV,
+    "org.apache.kafka" % "kafka-clients"                % kafkaV,
+    "org.apache.kafka" % "kafka-streams"                % kafkaV,
+    // test
+    "ch.qos.logback"              % "logback-classic" % logbackV % Test,
+    "io.circe" %% "circe-generic" % circeV            % Test,
+    ("org.apache.kafka" % "kafka-clients" % kafkaV % Test).classifier("test"), // MockAdminClient
+    // snyk
+    "com.google.guava"     % "guava"             % guavaV, // Snyk by kafka-avro-serializer
+    "at.yawk.lz4"          % "lz4-java"          % lz4V, // Snyk by kafka-schema-registry-client
+    "org.xerial.snappy"    % "snappy-java"       % snappyV, // Snyk by kafka-schema-registry-client
+    "io.github.classgraph" % "classgraph"        % "4.8.202", // Snyk by kafka-json-schema-serializer
+    "org.json"             % "json"              % "20261213", // Snyk by kafka-json-schema-serializer
+    "io.opentelemetry"     % "opentelemetry-api" % "1.69.1", // Snyk by kafka-client
+    "com.github.luben"     % "zstd-jni"          % zstdV, // Snyk by kafka-schema-registry-client
+    "org.apache.httpcomponents.client5" % "httpclient5" % httpclient5V // Snyk by kafka-schema-registry-client
+  ) ++ testLib)
   .settings(dependencyOverrides ++= jackson_override)
   .settings(Compile / PB.targets := List(scalapb.gen() -> (Compile / sourceManaged).value / "scalapb"))
   .settings(coverageExcludedPackages := "com\\.github\\.chenharryhua\\.nanjin\\.kafka\\.record\\..*")
