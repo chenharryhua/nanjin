@@ -15,6 +15,7 @@ val avroV = "1.12.2"
 val avro4sV = "5.0.15"
 val awsV = "2.61.10"
 val catsCoreV = "2.13.0"
+val catsEffectV = "3.7.2"
 val chimneyV = "2.1.3"
 val circeV = "0.14.17"
 val circeOpticsV = "0.15.1"
@@ -22,7 +23,7 @@ val confluentV = "8.4.2"
 val kafkaV = "8.4.2-ce"
 val cron4sV = "0.8.3"
 val docV = "0.1.5"
-val doobieV = "1.0.0-RC14"
+val doobieV = "1.0.0"
 val drosteV = "0.10.0"
 val fs2KafkaV = "4.3.0"
 val fs2V = "3.16.0"
@@ -103,7 +104,7 @@ val jackson_override = List(
 
 val testLib = List(
   "org.typelevel" %% "cats-effect-testing-scalatest" % "1.8.0",
-  "org.typelevel" %% "cats-effect-testkit"           % "3.7.2",
+  "org.typelevel" %% "cats-effect-testkit"           % catsEffectV,
   "org.typelevel" %% "cats-testkit-scalatest"        % "2.1.5",
   "org.typelevel" %% "discipline-scalatest"          % "2.3.0",
   "org.typelevel" %% "discipline-munit"              % "2.0.0",
@@ -128,6 +129,7 @@ lazy val common = (project in file("common"))
       "com.github.alonsodomin.cron4s" %% "cron4s-core" % cron4sV,
       "org.typelevel" %% "cats-time"                   % "0.6.0",
       "org.typelevel" %% "squants"                     % "1.8.3",
+      "org.typelevel" %% "cats-effect-std"             % catsEffectV,
       "org.typelevel" %% "cats-kernel"                 % catsCoreV,
       "org.typelevel" %% "cats-core"                   % catsCoreV,
       "org.typelevel" %% "kittens"                     % "3.5.0",
