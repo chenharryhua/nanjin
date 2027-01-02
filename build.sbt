@@ -13,28 +13,30 @@ Global / parallelExecution := false
 // ==========================
 val avroV = "1.12.2"
 val avro4sV = "5.0.15"
-val awsV = "2.61.7"
+val awsV = "2.61.10"
 val catsCoreV = "2.13.0"
+val catsEffectV = "3.7.2"
 val chimneyV = "2.1.3"
 val circeV = "0.14.17"
 val circeOpticsV = "0.15.1"
-val confluentV = "8.4.1"
-val kafkaV = "8.4.1-ce"
+val confluentV = "8.4.2"
+val kafkaV = "8.4.2-ce"
 val cron4sV = "0.8.3"
 val docV = "0.1.5"
-val doobieV = "1.0.0-RC14"
+val doobieV = "1.0.0"
 val drosteV = "0.10.0"
 val fs2KafkaV = "4.3.0"
 val fs2V = "3.16.0"
 val guavaV = "33.8.0-jre"
 val hadoopV = "3.5.0"
+val httpclient5V = "5.7"
 val jacksonV = "2.23.1"
 val jacksonScalaV = "2.23.1"
 val jettyV = "12.1.16"
 val http4sV = "0.23.39"
 val log4catsV = "2.8.0"
 val logbackV = "1.6.10"
-val lz4V = "1.17.0"
+val lz4V = "1.17.1"
 val metricsV = "4.2.40"
 val monocleV = "3.3.0"
 val nettyV = "4.2.22.Final"
@@ -48,6 +50,7 @@ val sqlServerV = "14.1.1.jre11-preview"
 val slf4jV = "2.0.20"
 val snappyV = "1.1.10.13"
 val testcontainersV = "1.21.4"
+val zstdV = "1.6.0-3"
 
 lazy val commonSettings = List(
   organization       := "com.github.chenharryhua",
@@ -101,7 +104,7 @@ val jackson_override = List(
 
 val testLib = List(
   "org.typelevel" %% "cats-effect-testing-scalatest" % "1.8.0",
-  "org.typelevel" %% "cats-effect-testkit"           % "3.7.1",
+  "org.typelevel" %% "cats-effect-testkit"           % catsEffectV,
   "org.typelevel" %% "cats-testkit-scalatest"        % "2.1.5",
   "org.typelevel" %% "discipline-scalatest"          % "2.3.0",
   "org.typelevel" %% "discipline-munit"              % "2.0.0",
@@ -126,6 +129,7 @@ lazy val common = (project in file("common"))
       "com.github.alonsodomin.cron4s" %% "cron4s-core" % cron4sV,
       "org.typelevel" %% "cats-time"                   % "0.6.0",
       "org.typelevel" %% "squants"                     % "1.8.3",
+      "org.typelevel" %% "cats-effect-std"             % catsEffectV,
       "org.typelevel" %% "cats-kernel"                 % catsCoreV,
       "org.typelevel" %% "cats-core"                   % catsCoreV,
       "org.typelevel" %% "kittens"                     % "3.5.0",
@@ -183,6 +187,7 @@ lazy val aws = (project in file("aws"))
       "org.typelevel" %% "log4cats-slf4j"   % log4catsV,
       "org.http4s" %% "http4s-ember-client" % http4sV,
       "org.http4s" %% "http4s-circe"        % http4sV,
+      "org.apache.httpcomponents.client5"   % "httpclient5"       % httpclient5V, // Snyk by apache5-client
       "io.netty"                            % "netty-codec"       % nettyV, // Snyk by netty-nio-client
       "io.netty"                            % "netty-codec-http"  % nettyV, // Snyk by netty-nio-client
       "io.netty"                            % "netty-codec-http2" % nettyV // Snyk by netty-nio-client
@@ -383,36 +388,36 @@ lazy val kafka = (project in file("kafka"))
   .dependsOn(datetime)
   .settings(commonSettings *)
   .settings(name := "nj-kafka")
-  .settings(
-    libraryDependencies ++= List(
-      ("org.typelevel" %% "fs2-kafka"             % fs2KafkaV).exclude("org.apache.kafka", "kafka-clients"),
-      "io.circe" %% "circe-jawn"                  % circeV,
-      "io.circe" %% "circe-optics"                % circeOpticsV,
-      "com.sksamuel.avro4s" %% "avro4s-core"      % avro4sV,
-      "com.thesamet.scalapb" %% "scalapb-runtime" % scalapbV,
-      "com.fasterxml.jackson.module" %% "jackson-module-scala" % jacksonScalaV,
-      // java
-      "org.apache.avro"  % "avro"                         % avroV,
-      "io.confluent"     % "kafka-protobuf-serializer"    % confluentV,
-      "io.confluent"     % "kafka-json-schema-serializer" % confluentV,
-      "io.confluent"     % "kafka-avro-serializer"        % confluentV,
-      "io.confluent"     % "kafka-schema-registry-client" % confluentV,
-      "io.confluent"     % "kafka-schema-serializer"      % confluentV,
-      "org.apache.kafka" % "kafka-clients"                % kafkaV,
-      "org.apache.kafka" % "kafka-streams"                % kafkaV,
-      // test
-      "ch.qos.logback"              % "logback-classic" % logbackV % Test,
-      "io.circe" %% "circe-generic" % circeV            % Test,
-      ("org.apache.kafka" % "kafka-clients" % kafkaV % Test).classifier("test"), // MockAdminClient
-      // snyk
-      "com.google.guava"     % "guava"             % guavaV, // Snyk by kafka-avro-serializer
-      "at.yawk.lz4"          % "lz4-java"          % lz4V, // Snyk by kafka-schema-registry-client
-      "org.xerial.snappy"    % "snappy-java"       % snappyV, // Snyk by kafka-schema-registry-client
-      "io.github.classgraph" % "classgraph"        % "4.8.202", // Snyk by kafka-json-schema-serializer
-      "org.json"             % "json"              % "20261213", // Snyk by kafka-json-schema-serializer
-      "io.opentelemetry"     % "opentelemetry-api" % "1.69.1", // Snyk by kafka-client
-      "com.github.luben"     % "zstd-jni"          % "1.6.0-3" // Snyk by kafka-schema-registry-client
-    ) ++ testLib)
+  .settings(libraryDependencies ++= List(
+    ("org.typelevel" %% "fs2-kafka"             % fs2KafkaV).exclude("org.apache.kafka", "kafka-clients"),
+    "io.circe" %% "circe-jawn"                  % circeV,
+    "io.circe" %% "circe-optics"                % circeOpticsV,
+    "com.sksamuel.avro4s" %% "avro4s-core"      % avro4sV,
+    "com.thesamet.scalapb" %% "scalapb-runtime" % scalapbV,
+    "com.fasterxml.jackson.module" %% "jackson-module-scala" % jacksonScalaV,
+    // java
+    "org.apache.avro"  % "avro"                         % avroV,
+    "io.confluent"     % "kafka-protobuf-serializer"    % confluentV,
+    "io.confluent"     % "kafka-json-schema-serializer" % confluentV,
+    "io.confluent"     % "kafka-avro-serializer"        % confluentV,
+    "io.confluent"     % "kafka-schema-registry-client" % confluentV,
+    "io.confluent"     % "kafka-schema-serializer"      % confluentV,
+    "org.apache.kafka" % "kafka-clients"                % kafkaV,
+    "org.apache.kafka" % "kafka-streams"                % kafkaV,
+    // test
+    "ch.qos.logback"              % "logback-classic" % logbackV % Test,
+    "io.circe" %% "circe-generic" % circeV            % Test,
+    ("org.apache.kafka" % "kafka-clients" % kafkaV % Test).classifier("test"), // MockAdminClient
+    // snyk
+    "com.google.guava"     % "guava"             % guavaV, // Snyk by kafka-avro-serializer
+    "at.yawk.lz4"          % "lz4-java"          % lz4V, // Snyk by kafka-schema-registry-client
+    "org.xerial.snappy"    % "snappy-java"       % snappyV, // Snyk by kafka-schema-registry-client
+    "io.github.classgraph" % "classgraph"        % "4.8.202", // Snyk by kafka-json-schema-serializer
+    "org.json"             % "json"              % "20261213", // Snyk by kafka-json-schema-serializer
+    "io.opentelemetry"     % "opentelemetry-api" % "1.69.1", // Snyk by kafka-client
+    "com.github.luben"     % "zstd-jni"          % zstdV, // Snyk by kafka-schema-registry-client
+    "org.apache.httpcomponents.client5" % "httpclient5" % httpclient5V // Snyk by kafka-schema-registry-client
+  ) ++ testLib)
   .settings(dependencyOverrides ++= jackson_override)
   .settings(Compile / PB.targets := List(scalapb.gen() -> (Compile / sourceManaged).value / "scalapb"))
   .settings(coverageExcludedPackages := "com\\.github\\.chenharryhua\\.nanjin\\.kafka\\.record\\..*")
@@ -464,7 +469,8 @@ lazy val pipes = (project in file("pipes"))
       "org.apache.zookeeper" % "zookeeper"              % "3.10.0", // Snyk by hadoop-client
       "jakarta.validation"   % "jakarta.validation-api" % "4.0.0-M1", // Snyk by hadoop-client
       "dnsjava"              % "dnsjava"                % "3.7.1", // Snyk by hadoop-client
-      "org.xerial.snappy"    % "snappy-java"            % snappyV // Snyk by hadoop-client
+      "org.xerial.snappy"    % "snappy-java"            % snappyV, // Snyk by hadoop-client
+      "com.github.luben"     % "zstd-jni"               % zstdV // Snyk by parquet-avro
     ) ++ testLib
   )
   .settings(dependencyOverrides ++= jackson_override)

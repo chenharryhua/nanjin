@@ -13,10 +13,16 @@ class DateTimeParserTest extends FunSuite {
   val range: DateTimeRange = DateTimeRange(sydneyTime)
 
   test("1.Local Time") {
-    assert(
-      range.withStartTime("00:00:00").zonedStartTime.get == ZonedDateTime
-        .of(LocalDate.now, LocalTime.MIDNIGHT, zoneId))
+    val before = LocalDate.now(zoneId)
+    val start = range.withStartTime("00:00:00").zonedStartTime.get
+    val end = range.withEndTime("00:00:00").zonedEndTime.get
+    val typedStart = range.withStartTime(LocalTime.MIDNIGHT).zonedStartTime.get
+    val after = LocalDate.now(zoneId)
+    val expected = Set(before, after).map(date => ZonedDateTime.of(date, LocalTime.MIDNIGHT, zoneId))
 
+    assert(expected.contains(start))
+    assert(expected.contains(end))
+    assert(expected.contains(typedStart))
   }
 
   test("2.Local Date Time") {
